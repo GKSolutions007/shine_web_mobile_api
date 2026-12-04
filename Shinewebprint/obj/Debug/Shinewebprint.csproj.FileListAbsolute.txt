@@ -20,3 +20,14 @@ D:\2026\Mobile\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shinewebprint.cs
 D:\2026\Mobile\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shineweb.B6D469D3.Up2Date
 D:\2026\Mobile\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shinewebprint.dll
 D:\2026\Mobile\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shinewebprint.pdb
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\bin\Debug\Shinewebprint.dll
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\bin\Debug\Shinewebprint.pdb
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\bin\Debug\BouncyCastle.Cryptography.dll
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\bin\Debug\itextsharp.dll
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\bin\Debug\BouncyCastle.Cryptography.xml
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\bin\Debug\itextsharp.xml
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shinewebprint.csproj.AssemblyReference.cache
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shinewebprint.csproj.CoreCompileInputs.cache
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shineweb.B6D469D3.Up2Date
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shinewebprint.dll
+d:\Mobile 2026\api\shine_web_mobile_api\Shinewebprint\obj\Debug\Shinewebprint.pdb

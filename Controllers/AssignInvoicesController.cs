@@ -229,11 +229,12 @@ namespace ShineWebMobileAPI.Controllers
                     {
                         bl.bl_Transaction(listTrans.CompanyCode, 3);
                         string[] strErrorList = dtResult.Rows[0][0].ToString().Split('$');
-
+                        string Errorids = dtResult.Rows[0][3].ToString();
+                        string strmsgid = !string.IsNullOrEmpty(Errorids) ? "2" : "1";
                         list.Add(new SaveMessage()
                         {
-                            ID = 0.ToString(),
-                            MsgID = "1",
+                            ID = Errorids.ToString(),
+                            MsgID = strmsgid,
                             Message = dtResult.Rows[0][0].ToString()
                         });
                         return Ok(list);

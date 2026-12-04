@@ -933,6 +933,9 @@ namespace ShineWebMobileAPI.Controllers
                 dtDocument.Columns.Add("TransName");
                 dtDocument.Columns.Add("Status", typeof(int)).DefaultValue = 0;
                 dtDocument.Columns.Add("DocumentId", typeof(int)).DefaultValue = 0;
+
+                
+
                 DataTable dtProducts = bl.ConvertListToDataTable(listTrans.lstProdDetails);
                 int nSerial = 1;
                 string formattedDate = DateTime.Today.ToString("yyyy-MM-dd");
@@ -1053,43 +1056,58 @@ namespace ShineWebMobileAPI.Controllers
                 decimal totalNetAmt = Math.Round(Net, 0, MidpointRounding.AwayFromZero); 
                 decimal Roundoff = totalNetAmt - Net;
                 bl.bl_Transaction(listTrans.CompanyCode, 1);
-                DataTable dtResult = bl.bl_ManageTrans(listTrans.CompanyCode, "uspManageSalesDraftHeader", 1, bl.BL_nValidation(listTrans.UserID),
-                                 15, 0, dt, dt, listTrans.BeatID, listTrans.SalesManID,
-                                 listTrans.BranchID, listTrans.CustomerID, bl.BL_nValidation(dtParty.Rows[0]["PriceTypeID"]), 
-                                 bl.BL_nValidation(dtParty.Rows[0]["TaxTypeID"]), bl.BL_nValidation(dtParty.Rows[0]["PaymentModeID"]), 
-                                 bl.BL_nValidation(dtParty.Rows[0]["CreditTermID"]),
-                                 0, null, 0, 0, 0,
-                                 bl.BL_dValidation(Roundoff), 0, 0, bl.BL_dValidation(listTrans.TrdDisc), bl.BL_dValidation(totalTrdDiscAmt),
-                                 bl.BL_dValidation(totalProdDiscAmt), bl.BL_dValidation(listTrans.AddnlDisc), bl.BL_dValidation(totalAddnlDiscAmt),
-                                 bl.BL_dValidation(Gross), bl.BL_dValidation(Tax), bl.BL_dValidation(TotalDiscount),
-                                 bl.BL_dValidation(totalNetAmt), 0, dtDocument, dtProd, dtSerialInfo, dtTempBachInfo, 1, 1, null,
-                                 0, 0, 0, 0,null, listTrans.Narration, 0);
-                if (dtResult.Rows.Count > 0)
+                DataTable dtCheckDocument =
+                    bl.bl_ManageTrans(listTrans.CompanyCode, "uspgetsetMobileDraftInvoice", 8, listTrans.ID);
+                if (dtCheckDocument.Rows.Count > 0)
                 {
-                    if (dtResult.Columns.Count == 1)
+                    DataTable dtResult = bl.bl_ManageTrans(listTrans.CompanyCode, "uspManageSalesDraftHeader", 1, bl.BL_nValidation(listTrans.UserID),
+                                     15, 0, dt, dt, listTrans.BeatID, listTrans.SalesManID,
+                                     listTrans.BranchID, listTrans.CustomerID, bl.BL_nValidation(dtParty.Rows[0]["PriceTypeID"]),
+                                     bl.BL_nValidation(dtParty.Rows[0]["TaxTypeID"]), bl.BL_nValidation(dtParty.Rows[0]["PaymentModeID"]),
+                                     bl.BL_nValidation(dtParty.Rows[0]["CreditTermID"]),
+                                     0, null, 0, 0, 0,
+                                     bl.BL_dValidation(Roundoff), 0, 0, bl.BL_dValidation(listTrans.TrdDisc), bl.BL_dValidation(totalTrdDiscAmt),
+                                     bl.BL_dValidation(totalProdDiscAmt), bl.BL_dValidation(listTrans.AddnlDisc), bl.BL_dValidation(totalAddnlDiscAmt),
+                                     bl.BL_dValidation(Gross), bl.BL_dValidation(Tax), bl.BL_dValidation(TotalDiscount),
+                                     bl.BL_dValidation(totalNetAmt), 0, dtDocument, dtProd, dtSerialInfo, dtTempBachInfo, 1, 1, null,
+                                     0, 0, 0, 0, null, listTrans.Narration, 0);
+                    if (dtResult.Rows.Count > 0)
                     {
-                        int nBillScopeID = bl.BL_nValidation(dtResult.Rows[0][0]);
-                        bl.bl_ManageTrans(listTrans.CompanyCode, "uspgetsetMobileDraftInvoice", 6, listTrans.ID, nBillScopeID);
-                        bl.bl_Transaction(listTrans.CompanyCode, 2);
-
-                        list.Add(new SaveMessage()
+                        if (dtResult.Columns.Count == 1)
                         {
-                            ID = nBillScopeID.ToString(),
-                            MsgID = "0",
-                            Message = "Saved Successfully"
-                        });
+                            int nBillScopeID = bl.BL_nValidation(dtResult.Rows[0][0]);
+                            bl.bl_ManageTrans(listTrans.CompanyCode, "uspgetsetMobileDraftInvoice", 6, listTrans.ID, nBillScopeID);
+                            bl.bl_Transaction(listTrans.CompanyCode, 2);
+
+                            list.Add(new SaveMessage()
+                            {
+                                ID = nBillScopeID.ToString(),
+                                MsgID = "0",
+                                Message = "Saved Successfully"
+                            });
+                        }
+                        else
+                        {
+                            //int nBillScopeID = bl.BL_nValidation(dtResult.Rows[0][0]);
+                            //bl.bl_ManageTrans(listTrans.CompanyCode, "uspgetsetMobileDraftInvoice", 6, listTrans.ID, nBillScopeID);
+                            bl.bl_Transaction(listTrans.CompanyCode, 2);
+
+                            list.Add(new SaveMessage()
+                            {
+                                ID = 0.ToString(),
+                                MsgID = "1",
+                                Message = dtResult.Rows[0][0].ToString()
+                            });
+                        }
                     }
                     else
                     {
-                        //int nBillScopeID = bl.BL_nValidation(dtResult.Rows[0][0]);
-                        //bl.bl_ManageTrans(listTrans.CompanyCode, "uspgetsetMobileDraftInvoice", 6, listTrans.ID, nBillScopeID);
-                        bl.bl_Transaction(listTrans.CompanyCode, 2);
-
+                        bl.bl_Transaction(listTrans.CompanyCode, 3);
                         list.Add(new SaveMessage()
                         {
                             ID = 0.ToString(),
                             MsgID = "1",
-                            Message = dtResult.Rows[0][0].ToString()
+                            Message = "Data not Saved"
                         });
                     }
                 }
@@ -1100,7 +1118,7 @@ namespace ShineWebMobileAPI.Controllers
                     {
                         ID = 0.ToString(),
                         MsgID = "1",
-                        Message = "Data not Saved"
+                        Message = "This Document status already changed"
                     });
                 }
                 return Ok(list);
